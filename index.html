@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAR West — Project Process Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --infrared: #CD0A1B;
+  --infrared-dark: #AA0011;
+  --infrared-light: #EF1220;
+  --bolt: #F0941C;
+  --bolt-dark: #D87C0A;
+  --bolt-light: #FFAE4D;
+  --carbon: #221F1F;
+  --carbon-2: #575454;
+  --carbon-3: #716F6F;
+  --carbon-4: #8B8A8A;
+  --carbon-6: #C0BFBF;
+  --carbon-7: #DAD9D9;
+  --white: #FFFFFF;
+
+  --phase-pre-bg: #1e1b2e;
+  --phase-pre-accent: #7c6fe0;
+  --phase-pre-light: #b8b0f5;
+  --phase-exec-bg: #0f2318;
+  --phase-exec-accent: #1D9E75;
+  --phase-exec-light: #5DCAA5;
+  --phase-cls-bg: #1e1500;
+  --phase-cls-accent: #BA7517;
+  --phase-cls-light: #EF9F27;
+
+  --font-head: 'Barlow Condensed', Arial, sans-serif;
+  --font-body: 'Barlow', Arial, sans-serif;
+  --transition: 0.22s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--carbon);
+  color: var(--white);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--carbon);
+  border-bottom: 3px solid var(--infrared);
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; position: sticky; top: 0; z-index: 100;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-bolt { width: 28px; height: 28px; fill: var(--bolt); }
+.brand-name {
+  font-family: var(--font-head); font-size: 22px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); line-height: 1;
+}
+.brand-name span { color: var(--infrared); }
+.header-sub {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--carbon-4);
+}
+.header-right { display: flex; gap: 8px; align-items: center; }
+.phase-pill {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px; cursor: pointer; border: none; transition: opacity var(--transition);
+}
+.phase-pill:hover { opacity: 0.8; }
+.phase-pill.pre  { background: var(--phase-pre-accent); color: #fff; }
+.phase-pill.exec { background: var(--phase-exec-accent); color: #fff; }
+.phase-pill.cls  { background: var(--phase-cls-accent); color: #fff; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #1a1717 0%, #2a2525 50%, #1a1717 100%);
+  padding: 28px 32px 24px; border-bottom: 1px solid #3a3636;
+  display: flex; align-items: flex-end; gap: 32px;
+}
+.hero-title {
+  font-family: var(--font-head); font-size: 42px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); line-height: 1;
+}
+.hero-title span { color: var(--bolt); }
+.hero-meta { display: flex; gap: 24px; padding-bottom: 4px; }
+.hero-stat { text-align: center; }
+.hero-stat-num { font-family: var(--font-head); font-size: 28px; font-weight: 700; color: var(--infrared); line-height: 1; }
+.hero-stat-label { font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--carbon-4); margin-top: 2px; }
+
+/* OVERALL PROGRESS */
+.overall-bar {
+  padding: 12px 32px; background: #1e1b1b; border-bottom: 1px solid #2e2b2b;
+  display: flex; align-items: center; gap: 16px;
+}
+.overall-bar-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--carbon-4); white-space: nowrap; }
+.overall-track { flex: 1; height: 4px; background: #2e2b2b; border-radius: 2px; overflow: hidden; }
+.overall-fill { height: 100%; background: linear-gradient(to right, var(--infrared), var(--bolt)); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
+.overall-pct { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--bolt); min-width: 38px; text-align: right; }
+.edit-hint { font-size: 10px; color: var(--carbon-3); font-style: italic; white-space: nowrap; }
+
+/* TOOLBAR */
+.toolbar {
+  padding: 10px 32px; background: #191616; border-bottom: 1px solid #2e2b2b;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.save-status { font-size: 11px; color: var(--carbon-4); letter-spacing: 0.04em; display: flex; align-items: center; gap: 7px; }
+.save-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--phase-exec-accent); transition: background var(--transition); }
+.save-status.warn { color: var(--bolt-light); }
+.save-status.warn .dot { background: var(--bolt); }
+.toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tb-btn {
+  font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 7px 13px; border-radius: 3px; border: 1px solid #3a3636; background: #2a2727; color: var(--carbon-7);
+  cursor: pointer; transition: all var(--transition); display: flex; align-items: center; gap: 6px;
+}
+.tb-btn:hover { border-color: var(--infrared); color: #fff; background: #322e2e; }
+.tb-btn.primary { background: var(--infrared); border-color: var(--infrared); color: #fff; }
+.tb-btn.primary:hover { background: var(--infrared-dark); }
+.tb-btn.ghost:hover { border-color: var(--carbon-4); color: var(--carbon-7); background: transparent; }
+
+/* PHASE COLUMNS */
+.phases-container { display: flex; gap: 0; align-items: flex-start; padding: 0; }
+.phase-col { flex: 1; min-width: 0; border-right: 1px solid #2e2b2b; }
+.phase-col:last-child { border-right: none; }
+.phase-header-bar {
+  position: sticky; top: 64px; z-index: 50; padding: 16px 20px 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid;
+  transition: filter var(--transition); user-select: none;
+}
+.phase-header-bar:hover { filter: brightness(1.12); }
+.phase-col.pre  .phase-header-bar { background: var(--phase-pre-bg);  border-color: var(--phase-pre-accent);  }
+.phase-col.exec .phase-header-bar { background: var(--phase-exec-bg); border-color: var(--phase-exec-accent); }
+.phase-col.cls  .phase-header-bar { background: var(--phase-cls-bg);  border-color: var(--phase-cls-accent);  }
+.phase-header-left { display: flex; align-items: center; gap: 10px; }
+.phase-num { font-family: var(--font-head); font-size: 36px; font-weight: 700; line-height: 1; opacity: 0.18; }
+.phase-col.pre  .phase-num { color: var(--phase-pre-light); }
+.phase-col.exec .phase-num { color: var(--phase-exec-light); }
+.phase-col.cls  .phase-num { color: var(--phase-cls-light); }
+.phase-eyebrow { font-size: 9px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 2px; }
+.phase-col.pre  .phase-eyebrow { color: var(--phase-pre-light); }
+.phase-col.exec .phase-eyebrow { color: var(--phase-exec-light); }
+.phase-col.cls  .phase-eyebrow { color: var(--phase-cls-light); }
+.phase-name { font-family: var(--font-head); font-size: 17px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); line-height: 1; }
+.phase-count-badge { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 7px; border-radius: 2px; color: var(--white); white-space: nowrap; }
+.phase-col.pre  .phase-count-badge { background: var(--phase-pre-accent); }
+.phase-col.exec .phase-count-badge { background: var(--phase-exec-accent); }
+.phase-col.cls  .phase-count-badge { background: var(--phase-cls-accent); }
+.phase-chevron { font-size: 14px; color: var(--carbon-4); transition: transform var(--transition); }
+.phase-col.collapsed .phase-chevron { transform: rotate(-90deg); }
+
+/* STEPS */
+.phase-steps { padding: 8px 0 16px; overflow: hidden; max-height: 99999px; transition: max-height 0.35s ease; }
+.phase-col.collapsed .phase-steps { max-height: 0; padding: 0; }
+.step-wrapper { display: flex; align-items: flex-start; padding: 0 14px 0 16px; position: relative; }
+.step-wrapper::before { content: ''; position: absolute; left: 28px; top: 30px; bottom: -6px; width: 2px; }
+.step-wrapper:last-of-type::before { display: none; }
+.phase-col.pre  .step-wrapper::before { background: linear-gradient(to bottom, var(--phase-pre-accent), transparent); opacity: 0.3; }
+.phase-col.exec .step-wrapper::before { background: linear-gradient(to bottom, var(--phase-exec-accent), transparent); opacity: 0.3; }
+.phase-col.cls  .step-wrapper::before { background: linear-gradient(to bottom, var(--phase-cls-accent), transparent); opacity: 0.3; }
+.step-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 20px; flex-shrink: 0; width: 24px; }
+.step-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid; background: var(--carbon); flex-shrink: 0; }
+.phase-col.pre  .step-dot { border-color: var(--phase-pre-accent); }
+.phase-col.exec .step-dot { border-color: var(--phase-exec-accent); }
+.phase-col.cls  .step-dot { border-color: var(--phase-cls-accent); }
+.step-card { flex: 1; margin: 8px 0 6px 10px; min-width: 0; }
+.step-node {
+  background: #2a2727; border: 1px solid #3a3636; border-radius: 4px; padding: 9px 12px; cursor: pointer;
+  transition: background var(--transition), border-color var(--transition); border-left: 3px solid transparent;
+}
+.step-node:hover { background: #323030; }
+.step-node.open { border-left-color: var(--infrared); }
+.phase-col.exec .step-node.open { border-left-color: var(--phase-exec-accent); }
+.phase-col.cls  .step-node.open { border-left-color: var(--phase-cls-accent); }
+.step-header { display: flex; align-items: center; gap: 8px; }
+.step-seq { font-family: var(--font-head); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; flex-shrink: 0; opacity: 0.5; }
+.phase-col.pre  .step-seq { color: var(--phase-pre-light); }
+.phase-col.exec .step-seq { color: var(--phase-exec-light); }
+.phase-col.cls  .step-seq { color: var(--phase-cls-light); }
+.step-title {
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--white); flex: 1; line-height: 1.35;
+  border-radius: 3px; padding: 1px 4px; margin: -1px -4px; outline: none;
+}
+.step-title:hover { background: rgba(255,255,255,0.04); }
+.step-title:focus { background: rgba(255,255,255,0.08); box-shadow: 0 0 0 1px var(--bolt); cursor: text; }
+.icon-btn {
+  flex-shrink: 0; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+  border: none; background: transparent; color: var(--carbon-3); cursor: pointer; border-radius: 3px;
+  font-size: 12px; line-height: 1; transition: color var(--transition), background var(--transition), transform var(--transition); padding: 0;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.08); color: var(--carbon-6); }
+.icon-btn.danger:hover { color: var(--infrared-light); background: rgba(205,10,27,0.12); }
+.step-expand { transition: transform var(--transition); }
+.step-node.open .step-expand { transform: rotate(180deg); }
+.step-sub-hint { font-size: 10px; color: var(--carbon-4); margin-top: 3px; font-weight: 400; }
+
+/* SUBTASKS */
+.sub-panel { overflow: hidden; max-height: 0; transition: max-height 0.3s ease; }
+.sub-panel.open { max-height: 2500px; }
+.sub-inner { padding: 6px 0 4px 0; display: flex; flex-direction: column; gap: 3px; }
+.sub-item {
+  display: flex; flex-direction: column; padding: 6px 8px; border-radius: 3px;
+  transition: background var(--transition); background: #1e1c1c; border: 1px solid #2e2b2b; border-left: 2px solid transparent;
+}
+.sub-row { display: flex; align-items: flex-start; gap: 8px; }
+.sub-item:hover { background: #252222; }
+.phase-col.pre  .sub-item:hover { border-left-color: var(--phase-pre-accent); }
+.phase-col.exec .sub-item:hover { border-left-color: var(--phase-exec-accent); }
+.phase-col.cls  .sub-item:hover { border-left-color: var(--phase-cls-accent); }
+.sub-check {
+  width: 14px; height: 14px; border-radius: 2px; border: 1.5px solid #4a4747; flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center; transition: background var(--transition), border-color var(--transition); cursor: pointer;
+}
+.sub-check svg { width: 8px; height: 8px; opacity: 0; transition: opacity var(--transition); }
+.sub-item.checked .sub-check { background: var(--phase-exec-accent); border-color: var(--phase-exec-accent); }
+.phase-col.pre .sub-item.checked .sub-check { background: var(--phase-pre-accent); border-color: var(--phase-pre-accent); }
+.phase-col.cls .sub-item.checked .sub-check { background: var(--phase-cls-accent); border-color: var(--phase-cls-accent); }
+.sub-item.checked .sub-check svg { opacity: 1; }
+.sub-text {
+  font-size: 11.5px; color: var(--carbon-6); line-height: 1.45; flex: 1; transition: color var(--transition);
+  border-radius: 3px; padding: 0 4px; margin: 0 -4px; outline: none; min-width: 20px;
+}
+.sub-text:hover { background: rgba(255,255,255,0.04); }
+.sub-text:focus { background: rgba(255,255,255,0.08); box-shadow: 0 0 0 1px var(--bolt); cursor: text; }
+.sub-item.checked .sub-text { color: var(--carbon-6); }
+.sub-remove {
+  flex-shrink: 0; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center;
+  border: none; background: transparent; color: var(--carbon-3); cursor: pointer; font-size: 13px; line-height: 1;
+  opacity: 0; transition: opacity var(--transition), color var(--transition), background var(--transition); margin-top: 1px; border-radius: 3px;
+}
+.sub-item:hover .sub-remove { opacity: 1; }
+.sub-remove:hover { color: var(--infrared-light); background: rgba(205,10,27,0.12); }
+
+/* LINK CONTROL */
+.link-btn.has-link { color: var(--bolt); }
+.link-btn.has-link:hover { color: var(--bolt-light); }
+.link-editor { display: none; margin-top: 7px; gap: 6px; align-items: center; flex-wrap: wrap; }
+.link-editor.open { display: flex; }
+.link-input {
+  flex: 1; min-width: 150px; background: #161414; border: 1px solid #3a3636; color: var(--carbon-7);
+  font-family: var(--font-body); font-size: 11px; padding: 5px 8px; border-radius: 3px; outline: none;
+}
+.link-input::placeholder { color: var(--carbon-3); }
+.link-input:focus { border-color: var(--bolt); }
+.link-act {
+  font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 5px 9px; border-radius: 3px; border: 1px solid #3a3636; background: #2a2727; color: var(--carbon-7);
+  cursor: pointer; transition: all var(--transition); white-space: nowrap;
+}
+.link-act:hover { border-color: var(--bolt); color: #fff; }
+.link-act.danger:hover { border-color: var(--infrared); color: var(--infrared-light); }
+.step-node .link-editor { margin-left: 0; }
+
+/* DRAG TO REORDER */
+.drag-handle {
+  flex-shrink: 0; width: 16px; height: 18px; display: flex; align-items: center; justify-content: center;
+  color: var(--carbon-3); cursor: grab; border-radius: 3px; opacity: 0.45;
+  transition: opacity var(--transition), color var(--transition), background var(--transition); touch-action: none;
+}
+.drag-handle:hover { opacity: 1; color: var(--carbon-6); background: rgba(255,255,255,0.06); }
+.drag-handle:active { cursor: grabbing; }
+.sub-row .drag-handle { height: 16px; margin-top: 1px; }
+.step-wrapper.dragging { opacity: 0.4; }
+.sub-item.dragging { opacity: 0.5; background: #2a2727; border-style: dashed; }
+.step-wrapper.drop-target-top { box-shadow: inset 0 2px 0 var(--bolt); }
+
+/* ASSIGNEES */
+.assignee-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+.assignee-field { display: flex; align-items: center; gap: 5px; }
+.assignee-label {
+  font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--carbon-4);
+}
+.phase-col.pre  .assignee-label { color: var(--phase-pre-light); }
+.phase-col.exec .assignee-label { color: var(--phase-exec-light); }
+.phase-col.cls  .assignee-label { color: var(--phase-cls-light); }
+.assignee-input {
+  background: #161414; border: 1px solid #3a3636; color: var(--carbon-7);
+  font-family: var(--font-body); font-size: 11px; padding: 4px 7px; border-radius: 3px; outline: none;
+  min-width: 92px; max-width: 140px; transition: border-color var(--transition), color var(--transition);
+}
+.assignee-input::placeholder { color: var(--carbon-3); }
+.assignee-input:focus { border-color: var(--bolt); }
+.assignee-input.is-superseded {
+  text-decoration: line-through; text-decoration-color: var(--infrared-light); text-decoration-thickness: 1.5px;
+  color: var(--carbon-3);
+}
+
+/* ADD BUTTONS */
+.add-sub-btn {
+  margin-top: 5px; width: 100%; text-align: left; font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+  padding: 6px 8px; border-radius: 3px; border: 1px dashed #4a4747; background: transparent; color: var(--carbon-4); cursor: pointer;
+  transition: all var(--transition); display: flex; align-items: center; gap: 6px;
+}
+.add-sub-btn:hover { border-color: var(--bolt); color: var(--bolt); background: rgba(240,148,28,0.06); }
+.add-step-row { padding: 6px 14px 0 40px; }
+.add-step-btn {
+  width: 100%; font-family: var(--font-head); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 9px 12px; border-radius: 4px; border: 1px dashed; background: transparent; cursor: pointer;
+  transition: all var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.phase-col.pre  .add-step-btn { border-color: var(--phase-pre-accent);  color: var(--phase-pre-light); }
+.phase-col.exec .add-step-btn { border-color: var(--phase-exec-accent); color: var(--phase-exec-light); }
+.phase-col.cls  .add-step-btn { border-color: var(--phase-cls-accent);  color: var(--phase-cls-light); }
+.phase-col.pre  .add-step-btn:hover { background: rgba(124,111,224,0.12); }
+.phase-col.exec .add-step-btn:hover { background: rgba(29,158,117,0.12); }
+.phase-col.cls  .add-step-btn:hover { background: rgba(186,117,23,0.12); }
+
+.step-progress { height: 2px; background: #3a3636; border-radius: 1px; margin-top: 6px; overflow: hidden; }
+.step-progress-fill { height: 100%; border-radius: 1px; width: 0%; transition: width 0.3s ease; }
+.phase-col.pre  .step-progress-fill { background: var(--phase-pre-accent); }
+.phase-col.exec .step-progress-fill { background: var(--phase-exec-accent); }
+.phase-col.cls  .step-progress-fill { background: var(--phase-cls-accent); }
+
+/* FOOTER */
+.site-footer { background: #1a1717; border-top: 1px solid #2e2b2b; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+.footer-copy { font-size: 11px; color: var(--carbon-3); letter-spacing: 0.05em; }
+.footer-brand { font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--infrared); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #2a2727; border: 1px solid var(--phase-exec-accent); color: var(--white); font-size: 12px;
+  padding: 10px 18px; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); opacity: 0; pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition); z-index: 200; letter-spacing: 0.03em;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--carbon); }
+::-webkit-scrollbar-thumb { background: var(--carbon-2); border-radius: 3px; }
+
+@media (max-width: 900px) {
+  .phases-container { flex-direction: column; }
+  .phase-col { border-right: none; border-bottom: 1px solid #2e2b2b; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hero-meta { gap: 16px; }
+  .hero-title { font-size: 30px; }
+  .edit-hint { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <svg class="brand-bolt" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13 2L4.09 12.97H11L10 22L20.91 11.03H14L13 2Z"/>
+    </svg>
+    <div>
+      <div class="brand-name">PAR <span>West</span></div>
+      <div class="header-sub">A Quanta Services Company</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="phase-pill pre"  onclick="scrollToPhase('pre')">Pre-Construction</button>
+    <button class="phase-pill exec" onclick="scrollToPhase('exec')">Execution</button>
+    <button class="phase-pill cls"  onclick="scrollToPhase('cls')">Closeout</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div><div class="hero-title">Project <span>Process</span> Flow</div></div>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-phases">3</div><div class="hero-stat-label">Phases</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-steps">0</div><div class="hero-stat-label">Steps</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-tasks">0</div><div class="hero-stat-label">Checked</div></div>
+  </div>
+</div>
+
+<div class="overall-bar">
+  <div class="overall-bar-label">Overall progress</div>
+  <div class="overall-track"><div class="overall-fill" id="overall-fill"></div></div>
+  <div class="overall-pct" id="overall-pct">0%</div>
+  <div class="edit-hint">Click text to edit · use the 🔗 icon to attach a link</div>
+</div>
+
+<div class="toolbar">
+  <div class="save-status" id="save-status"><span class="dot"></span><span id="save-status-text">Ready</span></div>
+  <div class="toolbar-actions">
+    <button class="tb-btn primary" id="btn-download">⬇ Download Backup</button>
+    <button class="tb-btn" id="btn-load">⬆ Load Backup</button>
+    <button class="tb-btn ghost" id="btn-reset">Reset to Default</button>
+    <input type="file" id="file-input" accept="application/json,.json" style="display:none">
+  </div>
+</div>
+
+<div class="phases-container" id="phases-container"></div>
+
+<footer class="site-footer">
+  <div class="footer-copy">PAR West — Internal Operations Reference</div>
+  <div class="footer-brand">Quanta Services</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'parwest_process_flow_v1';
+
+const PHASE_META = [
+  { id: 'pre',  cls: 'pre',  num: '01', eyebrow: 'Phase One',   name: 'Pre-Construction' },
+  { id: 'exec', cls: 'exec', num: '02', eyebrow: 'Phase Two',   name: 'Execution' },
+  { id: 'cls',  cls: 'cls',  num: '03', eyebrow: 'Phase Three', name: 'Closeout' }
+];
+
+const SEED = {
+  "version": 1,
+  "phases": {
+    "pre": [
+      {
+        "title": "RFP Intake",
+        "link": "https://quantaservices.sharepoint.com/:w:/r/sites/PARWLC-ProposalVault/Shared%20Documents/SOPs/Deployed/BIDS-001%20Submitting,%20Saving,%20Filing,%20and%20Linking%20Final%20Proposal%20Documents.docx?d=w4f6f4e22da2a4c22ac42d55105b02d33&csf=1&web=1&e=es9565",
+        "subs": [
+          {
+            "text": "Opportunity Inbox Setup",
+            "checked": true,
+            "link": "https://quantaservices.sharepoint.com/:w:/r/sites/PARWLC-ProposalVault/Shared%20Documents/SOPs/Deployed/PROP-000%20Opportunity%20Email%20Responsibility.docx?d=w1e29b93a2148495b9cd9752f34e15f99&csf=1&web=1&e=zqtxjG"
+          },
+          {
+            "text": "Assign Intake Owner",
+            "checked": true,
+            "link": "https://quantaservices.sharepoint.com/:w:/r/sites/PARWLC-ProposalVault/Shared%20Documents/SOPs/Deployed/PROP-001%20Proposal%20Coordination%20101.docx?d=w06497646d5934f6a9e94a170fe9dd35b&csf=1&web=1&e=de4XEj"
+          },
+          {
+            "text": "Assign intake owner",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Set bid deadline reminder",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Flag special requirements (bonding, insurance, DBE)",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Go / No-Go",
+        "link": "",
+        "subs": [
+          {
+            "text": "Evaluate client relationship & strategic fit",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review bonding capacity & backlog",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Assess crew & equipment availability",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Risk screening (site, safety, contract)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document decision & rationale",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Estimate DOR / Strategy / Stakeholder Engagement",
+        "link": "",
+        "subs": [
+          {
+            "text": "Define scope boundaries & exclusions",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Identify EPC engineering firm",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Loop in QISG if applicable",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Identify sub needs (civil, traffic, concrete)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Clarify unit-rate vs lump-sum approach",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Schedule kickoff with estimating team",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Estimate / Proposal",
+        "link": "",
+        "subs": [
+          {
+            "text": "Bid Creation",
+            "checked": true,
+            "link": "https://quantaservices.sharepoint.com/:w:/r/sites/PARWLC-ProposalVault/Shared%20Documents/SOPs/Deployed/IN8-002%20Bid%20Creation.docx?d=w94045e489c994f78aa223e7c5d0aedcb&csf=1&web=1&e=PQsn3G"
+          },
+          {
+            "text": "Crew & equipment buildup",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Sub & supplier quotes",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Indirect / overhead loading",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Markup & contingency review",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Proposal narrative & cover letter",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Contract Review",
+        "link": "",
+        "subs": [
+          {
+            "text": "Red-line key risk provisions",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Verify indemnification & IP language",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review payment terms & retainage",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Check liquidated damages exposure",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm scope-of-work alignment",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Legal review if threshold exceeded",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Bid Bond Request",
+        "link": "",
+        "subs": [
+          {
+            "text": "Submit surety request form",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Provide bid amount & client",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm bond form (AIA/EJCDC)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Coordinate with Quanta surety team",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Deliver bond by bid deadline",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Bid Review & Scheduling",
+        "link": "https://quantaservices.sharepoint.com/:w:/r/sites/PARWLC-ProposalVault/Shared%20Documents/SOPs/Deployed/BIDS-002%20Scheduling%20Bid%20Review%20Meetings.docx?d=w22f236dc846047b99276f8b23522d5e6&csf=1&web=1&e=q5Z0HD",
+        "subs": [
+          {
+            "text": "Confirm labor productivity factors",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Validate sub quotes",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Prepare bid form & attachments",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Schedule submission time slot",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Post-Bid Negotiations",
+        "link": "",
+        "subs": [
+          {
+            "text": "Respond to client clarifications",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Negotiate scope exclusions",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Adjust pricing if scope changes",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document all verbal agreements",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Counter-sign or provide best-and-final",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Estimate / PMO / Ops Turnover",
+        "link": "",
+        "subs": [
+          {
+            "text": "Scope & risk identification walkthrough",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Contract terms briefing",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Transfer estimate files & backup",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Identify open RFIs or scope gaps",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Establish project manager assignment",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Job Kickoff",
+        "link": "",
+        "subs": [
+          {
+            "text": "Safety plan overview",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Contract & risk review",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Schedule & milestone alignment",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Support needs identified (tools, IT, QC)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "IRA / compliance requirements",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Assign project team roles",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Pre-Construction Support",
+        "link": "",
+        "subs": [
+          {
+            "text": "Permit & ROW coordination",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Utility locates & clearances",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submittal preparation",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Material long-lead procurement",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Site logistics & access planning",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      }
+    ],
+    "exec": [
+      {
+        "title": "Subcontractor Coordination & Scope Alignment",
+        "link": "",
+        "subs": [
+          {
+            "text": "Distribute drawings & specs",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Hold scope alignment meeting",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Define interface points & responsibilities",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm access & mobilization dates",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Set communication cadence",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "P&P Bond / COI Request",
+        "link": "",
+        "subs": [
+          {
+            "text": "Issue subcontract to sub",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Collect performance & payment bond",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Verify COI naming PAR West as additional insured",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm bond amounts meet contract minimums",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "File originals with contract admin",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Verification of Job Takeoff & Material QTYs",
+        "link": "",
+        "subs": [
+          {
+            "text": "Field-verify takeoff against site conditions",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Reconcile estimate quantities to PO quantities",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Update bill of materials",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Flag discrepancies for change order tracking",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Get PM sign-off on final quantities",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Material Re-Pricing",
+        "link": "",
+        "subs": [
+          {
+            "text": "Pull vendor quotes at current pricing",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Compare to estimate unit rates",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Update budget if variance > threshold",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Coordinate expediting for long-lead items",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Log price changes in procurement tracker",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Subcontract / PO Issuance",
+        "link": "",
+        "subs": [
+          {
+            "text": "Draft subcontract with scope & schedule",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Include flow-down contract clauses",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Route for approval per DOA",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Issue PO in Unifier / ERP",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Collect sub acceptance & distribute",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Submittal Log",
+        "link": "",
+        "subs": [
+          {
+            "text": "Create submittal register from spec sections",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Assign due dates tied to schedule",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Distribute to engineer of record",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Track review status & return comments",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Re-submit rejected items promptly",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Budget Creation",
+        "link": "",
+        "subs": [
+          {
+            "text": "Load approved estimate into Ecosys/ERP",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Set up WBS / cost codes",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Establish labor, material, sub budget lines",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm indirect & contingency allocations",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Distribute to PM & field superintendent",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Communication Plan",
+        "link": "",
+        "subs": [
+          {
+            "text": "Define stakeholder contact matrix",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Set meeting cadence (owner, internal)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Establish reporting format & frequency",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Assign RFI / submittal routing owners",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document escalation path",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Site Safety Plan",
+        "link": "",
+        "subs": [
+          {
+            "text": "Develop site-specific safety plan",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Conduct pre-task analysis (JHA)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Complete SIF-P classification if applicable",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Post emergency contact & evacuation plan",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Schedule safety orientation for crew",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Quality Control Plan",
+        "link": "",
+        "subs": [
+          {
+            "text": "Define ITP hold & witness points",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Assign QC inspector responsibilities",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Establish NCR process",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Schedule third-party inspections",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Maintain quality records log",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Budget Review",
+        "link": "",
+        "subs": [
+          {
+            "text": "Weekly cost vs budget comparison",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Identify cost overruns early",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review committed cost & open POs",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Update forecast to complete",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Escalate variances per threshold",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Job Number Request",
+        "link": "",
+        "subs": [
+          {
+            "text": "Submit job number request form",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm WBS structure with finance",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Set up Ecosys project",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Link to contract & billing info",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Notify payroll for T&M coding",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Production / Schedule Alignment with Field Leadership",
+        "link": "",
+        "subs": [
+          {
+            "text": "Share schedule with superintendent & foremen",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Align crew size to production targets",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Set daily / weekly tag output goals",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review constraints & look-ahead schedule",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Update 3-week rolling schedule",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Weekly Production QTY Updates in Ecosys",
+        "link": "",
+        "subs": [
+          {
+            "text": "Collect installed quantities from field",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Enter actuals by cost code",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Reconcile with billing log",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Flag under-billing risk items",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Publish to PM & finance",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Weekly Production / Cost / Schedule Review",
+        "link": "",
+        "subs": [
+          {
+            "text": "Labor hours vs budget",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Equipment utilization vs budget",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Installed QTYs vs planned",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Committed cost & open invoices",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Schedule variance & recovery plan",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "3-Day / Weekly Schedule Updates",
+        "link": "",
+        "subs": [
+          {
+            "text": "Update look-ahead from superintendent input",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Flag resource conflicts",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm material & equipment availability",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Distribute to crew leads",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Log schedule changes",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Scope Creep Identification",
+        "link": "",
+        "subs": [
+          {
+            "text": "Monitor field conditions vs contract scope",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document out-of-scope work daily",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Notify client immediately upon discovery",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Quantify cost & schedule impact",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Log in change order tracker",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Change Order Pricing",
+        "link": "",
+        "subs": [
+          {
+            "text": "Gather labor, material, equipment costs",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Apply markup per contract terms",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Prepare detailed cost backup",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "PM review & approval",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit to client within notice period",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Change Order Log Update / Review / Vetting",
+        "link": "https://quantaservices.sharepoint.com/sites/ChangeOrderLog/Lists/Change Order Log/AllItems.aspx?xsdata=MDV8MDJ8UkZyZWVtYW5AcGFyd2xjLmNvbXw2NWQ3MDk3YzFkMDA0ZTNhOGQyNDA4ZGViZGVmNGRlY3w3OGQ1MzYwODU0Y2E0YTc0OGJlYjhhMTM5OWMxMTg5Y3wwfDB8NjM5MTU3MDMyNjc4ODQ4NjgzfFVua25vd258VFdGcGJHWnNiM2Q4ZXlKRmJYQjBlVTFoY0draU9uUnlkV1VzSWxZaU9pSXdMakF1TURBd01DSXNJbEFpT2lKWGFXNHpNaUlzSWtGT0lqb2lUV0ZwYkNJc0lsZFVJam95ZlE9PXwwfHx8&sdata=VTJOMlozQWVtQlRjK1Q0M3JOaEpIR1V5bTRXM3VnbDJmWjZuUlR1RWNCWT0%3d",
+        "subs": [
+          {
+            "text": "Setup SharePoint Log",
+            "checked": true,
+            "link": ""
+          },
+          {
+            "text": "Link W/ JDE using DataBricks",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Flag unsigned COs at risk",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review at weekly PM meeting",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Update revenue forecast accordingly",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Monthly Job Reviews",
+        "link": "",
+        "subs": [
+          {
+            "text": "Prepare structured review deck",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Present EAC vs budget",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Identify forward-looking risks",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm billing forecast",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Assign action items with owners & dates",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Weekly Forecasting",
+        "link": "",
+        "subs": [
+          {
+            "text": "Forecast labor hours & cost to complete",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Forecast equipment needs & rentals",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Update revenue recognition projection",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Compare to prior-week forecast for trends",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit to finance by Friday COB",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Client Check-Ins",
+        "link": "",
+        "subs": [
+          {
+            "text": "Schedule regular status calls",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Prepare agenda & talking points",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review open items & action list",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document meeting minutes & distribute",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Track client satisfaction signals",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "A/R & A/P",
+        "link": "",
+        "subs": [
+          {
+            "text": "Submit invoices per billing schedule",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Monitor aging & follow up on past-due",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review incoming sub / vendor invoices",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Approve payments in Unifier / ERP",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Reconcile retainage balance",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Tag Log / Accrued Cost",
+        "link": "",
+        "subs": [
+          {
+            "text": "Maintain daily tag installation log",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Accrue cost for uninvoiced materials",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Reconcile accruals monthly with finance",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Provide tag log to client upon request",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Cross-reference with billing schedule",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Ongoing Risk / Change Management",
+        "link": "",
+        "subs": [
+          {
+            "text": "Review risk register weekly",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Update probability & impact scores",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Execute mitigation actions",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Communicate risks to leadership",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Close out resolved risks",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Contractual Deliverables",
+        "link": "",
+        "subs": [
+          {
+            "text": "ITP / QC documentation",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Monthly progress reports",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Certified payroll (Davis-Bacon / PLA)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Safety statistics & Good Catch reports",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Schedule & productivity reports",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Punchlist Review",
+        "link": "",
+        "subs": [
+          {
+            "text": "Generate punchlist with client",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Assign items to responsible crew / sub",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Set completion deadlines",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Re-inspect completed items",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Obtain client sign-off per item",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Lien Releases (Nancy's)",
+        "link": "",
+        "subs": [
+          {
+            "text": "Collect conditional / unconditional releases from subs",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Verify release amounts match paid invoices",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Provide releases to client with each invoice",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "File originals in contract records",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Flag any sub non-compliance to PM",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      }
+    ],
+    "cls": [
+      {
+        "title": "Post Mortem",
+        "link": "",
+        "subs": [
+          {
+            "text": "Conduct internal lessons-learned session",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Identify estimate vs actual variances",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document top 3-5 improvement items",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Offer post-project meeting to client",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Store output in project closeout folder",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "As-Builts",
+        "link": "",
+        "subs": [
+          {
+            "text": "Collect redlines from field crew",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Incorporate into CAD / GIS file",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Review with engineer of record",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit to client in required format",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Archive final set in SharePoint",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Contractual Closeout Deliverables",
+        "link": "",
+        "subs": [
+          {
+            "text": "Confirm full deliverable list from contract",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Collect & compile each deliverable",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit with transmittal letter",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Track client acknowledgments",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Store in project record",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Lien Releases - Subcontractors",
+        "link": "",
+        "subs": [
+          {
+            "text": "Request unconditional final release from each sub",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Verify all invoices are paid before releasing",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Obtain notarized releases if required",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit to client / owner",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "File originals",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "PO Closeout",
+        "link": "",
+        "subs": [
+          {
+            "text": "Confirm all materials received & invoiced",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Close open POs in ERP",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Reconcile material variances",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Void any unused POs",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Notify procurement of closeout",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Punchlist Review (Final)",
+        "link": "",
+        "subs": [
+          {
+            "text": "Confirm all items resolved",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Obtain written sign-off from client",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Issue closeout notice if contractually required",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Archive punchlist documentation",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Release crew from punchlist obligations",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Letter of Substantial Completion",
+        "link": "",
+        "subs": [
+          {
+            "text": "Draft letter per contract template",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "PM & project exec review & sign",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit to client for counter-signature",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Record signed letter in project file",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Triggers retainage reduction per contract",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Letter of Final Completion",
+        "link": "",
+        "subs": [
+          {
+            "text": "Draft final completion letter",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm all contractual obligations met",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Obtain client counter-signature",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit as prerequisite for final payment",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Trigger retention release request",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "O&M Manuals",
+        "link": "",
+        "subs": [
+          {
+            "text": "Collect equipment O&M data from vendors",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Organize by system / spec section",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Format per client submission requirements",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit draft for client review",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Incorporate comments & finalize",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Third-Party Warranty Info",
+        "link": "",
+        "subs": [
+          {
+            "text": "Compile warranty cards & certificates",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Confirm warranty start dates",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document warranty periods by system",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit to client or owner",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Retain copy in project record",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Equipment Spares",
+        "link": "",
+        "subs": [
+          {
+            "text": "Identify spare parts per spec requirements",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Procure and deliver to site",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Create itemized spare parts list",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Obtain client signature on receipt",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Document in closeout package",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Retention Release",
+        "link": "",
+        "subs": [
+          {
+            "text": "Confirm all milestones met for release",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit retention release application",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Attach supporting documents (lien releases, CO log)",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Follow up per contract payment period",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Post receipt to project in ERP",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      },
+      {
+        "title": "Final Invoicing Requirements",
+        "link": "",
+        "subs": [
+          {
+            "text": "Reconcile all approved COs in final invoice",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Include certified payroll if required",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Attach all required closeout documents",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Submit to client billing contact",
+            "checked": false,
+            "link": ""
+          },
+          {
+            "text": "Track payment & close project in ERP",
+            "checked": false,
+            "link": ""
+          }
+        ]
+      }
+    ]
+  }
+};
+
+const CHECK_SVG = '<svg viewBox="0 0 8 8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1,4 3,6 7,2"/></svg>';
+const LINK_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 0 0-7.07 0l-2.83 2.83a5 5 0 0 0 7.07 7.07l1-1"/></svg>';
+
+function openLink(u) {
+  if (!u) return;
+  try { window.open(u, '_blank', 'noopener'); }
+  catch (e) { toast('Could not open this link'); }
+}
+
+/* Reusable link control: a chain-icon button + an inline editor row.
+   applyLink(url) is called whenever the stored link changes. */
+function createLinkControl(initialLink, applyLink) {
+  const btn = document.createElement('button');
+  btn.className = 'icon-btn link-btn' + (initialLink ? ' has-link' : '');
+  btn.setAttribute('aria-label', 'Attach a link');
+  btn.title = initialLink ? 'Linked \u2014 click to view or edit' : 'Attach a link';
+  btn.innerHTML = LINK_SVG;
+
+  const editor = document.createElement('div');
+  editor.className = 'link-editor';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'link-input';
+  input.placeholder = 'Paste SharePoint URL or file path\u2026';
+  input.value = initialLink || '';
+
+  const openBtn = document.createElement('button');
+  openBtn.className = 'link-act';
+  openBtn.textContent = 'Open \u2197';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'link-act';
+  copyBtn.textContent = 'Copy';
+
+  const clearBtn = document.createElement('button');
+  clearBtn.className = 'link-act danger';
+  clearBtn.textContent = 'Clear';
+
+  editor.appendChild(input);
+  editor.appendChild(openBtn);
+  editor.appendChild(copyBtn);
+  editor.appendChild(clearBtn);
+
+  function refresh() {
+    const has = !!input.value.trim();
+    btn.classList.toggle('has-link', has);
+    btn.title = has ? 'Linked \u2014 click to view or edit' : 'Attach a link';
+  }
+  function commit() { applyLink(input.value.trim()); refresh(); }
+
+  // keep clicks/keys from toggling the parent node or checkbox
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = editor.classList.toggle('open');
+    if (open) { input.focus(); input.select(); }
+  });
+  editor.addEventListener('click', e => e.stopPropagation());
+  editor.addEventListener('keydown', e => e.stopPropagation());
+  editor.addEventListener('mousedown', e => e.stopPropagation());
+
+  input.addEventListener('input', refresh);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); commit(); editor.classList.remove('open'); }
+    if (e.key === 'Escape') { editor.classList.remove('open'); }
+  });
+  input.addEventListener('blur', commit);
+  openBtn.addEventListener('click', e => { e.stopPropagation(); const u = input.value.trim(); if (u) { commit(); openLink(u); } else { toast('Add a link first'); } });
+  copyBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    const u = input.value.trim();
+    if (!u) { toast('Nothing to copy'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(u).then(() => toast('Link copied')).catch(() => toast('Copy failed'));
+    } else { toast('Copy not supported here'); }
+  });
+  clearBtn.addEventListener('click', e => { e.stopPropagation(); input.value = ''; commit(); editor.classList.remove('open'); });
+
+  return { btn, editor };
+}
+
+const GRIP_SVG = '<svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><circle cx="2.5" cy="2" r="1.3"/><circle cx="7.5" cy="2" r="1.3"/><circle cx="2.5" cy="7" r="1.3"/><circle cx="7.5" cy="7" r="1.3"/><circle cx="2.5" cy="12" r="1.3"/><circle cx="7.5" cy="12" r="1.3"/></svg>';
+
+/* drag state */
+let draggedTask = null, draggedTaskHome = null;
+let draggedSub = null, draggedSubHome = null;
+
+function createDragHandle() {
+  const h = document.createElement('span');
+  h.className = 'drag-handle';
+  h.setAttribute('aria-label', 'Drag to reorder');
+  h.title = 'Drag to reorder';
+  h.innerHTML = GRIP_SVG;
+  h.addEventListener('click', e => e.stopPropagation());
+  return h;
+}
+
+/* turn on native draggable only while the handle is held */
+function enableHandleDrag(target, handle) {
+  handle.addEventListener('mousedown', () => { target.draggable = true; });
+  handle.addEventListener('mouseup', () => { target.draggable = false; });
+  handle.addEventListener('touchstart', () => { target.draggable = true; }, { passive: true });
+}
+
+/* find the sibling the dragged element should be placed before, by cursor Y */
+function getDragAfter(container, selector, y, exclude) {
+  const els = Array.from(container.querySelectorAll(selector)).filter(el => el !== exclude && el.parentElement === container);
+  let closest = { offset: -Infinity, el: null };
+  for (const el of els) {
+    const box = el.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    if (offset < 0 && offset > closest.offset) closest = { offset, el };
+  }
+  return closest.el;
+}
+
+/* Lead + Backup assignment. When Backup is filled, Lead is crossed out.
+   apply(lead, backup) is called whenever either value changes. */
+function createAssignees(initialLead, initialBackup, apply) {
+  const row = document.createElement('div');
+  row.className = 'assignee-row';
+
+  function field(labelText, value, cls, placeholder) {
+    const wrap = document.createElement('div');
+    wrap.className = 'assignee-field';
+    const lab = document.createElement('span');
+    lab.className = 'assignee-label';
+    lab.textContent = labelText;
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'assignee-input ' + cls;
+    inp.placeholder = placeholder;
+    inp.value = value || '';
+    wrap.appendChild(lab);
+    wrap.appendChild(inp);
+    return { wrap, inp };
+  }
+
+  const lead = field('Lead', initialLead, 'lead', 'Lead name');
+  const backup = field('Backup', initialBackup, 'backup', 'Backup name');
+
+  function refresh() { lead.inp.classList.remove('is-superseded'); }
+  function commit() { apply(lead.inp.value.trim(), backup.inp.value.trim()); refresh(); }
+
+  [lead.inp, backup.inp].forEach(inp => {
+    inp.addEventListener('input', refresh);
+    inp.addEventListener('change', commit);
+    inp.addEventListener('blur', commit);
+    inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    inp.addEventListener('click', e => e.stopPropagation());
+  });
+  row.addEventListener('click', e => e.stopPropagation());
+  row.addEventListener('mousedown', e => e.stopPropagation());
+
+  row.appendChild(lead.wrap);
+  row.appendChild(backup.wrap);
+  refresh();
+  return { row };
+}
+
+/* ---------- builders ---------- */
+function createSubItem(text, checked, link) {
+  const item = document.createElement('div');
+  item.className = 'sub-item' + (checked ? ' checked' : '');
+  item.dataset.link = link || '';
+
+  const row = document.createElement('div');
+  row.className = 'sub-row';
+
+  const handle = createDragHandle();
+  enableHandleDrag(item, handle);
+  item.addEventListener('dragstart', e => {
+    draggedSub = item;
+    draggedSubHome = item.closest('.sub-inner');
+    item.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', 's'); } catch (_) {}
+    e.stopPropagation();
+  });
+  item.addEventListener('dragend', () => {
+    item.classList.remove('dragging');
+    item.draggable = false;
+    const card = item.closest('.step-card');
+    if (card) refreshStep(card);
+    recountAll(); scheduleSave();
+    draggedSub = null; draggedSubHome = null;
+  });
+
+  const check = document.createElement('div');
+  check.className = 'sub-check';
+  check.setAttribute('role', 'checkbox');
+  check.setAttribute('aria-checked', checked ? 'true' : 'false');
+  check.setAttribute('tabindex', '0');
+  check.setAttribute('aria-label', 'Mark complete');
+  check.innerHTML = CHECK_SVG;
+  check.addEventListener('click', e => { e.stopPropagation(); toggleCheck(item); });
+  check.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCheck(item); } });
+
+  const txt = document.createElement('span');
+  txt.className = 'sub-text';
+  txt.setAttribute('contenteditable', 'true');
+  txt.setAttribute('spellcheck', 'false');
+  txt.textContent = text;
+  txt.addEventListener('click', e => e.stopPropagation());
+  txt.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); txt.blur(); } });
+  txt.addEventListener('blur', scheduleSave);
+
+  const linkCtrl = createLinkControl(link, url => { item.dataset.link = url; scheduleSave(); });
+
+  const remove = document.createElement('button');
+  remove.className = 'sub-remove';
+  remove.setAttribute('aria-label', 'Remove subtask');
+  remove.textContent = '\u00D7';
+  remove.addEventListener('click', e => {
+    e.stopPropagation();
+    const card = item.closest('.step-card');
+    item.remove();
+    if (card) refreshStep(card);
+    recountAll(); scheduleSave();
+  });
+
+  row.appendChild(handle);
+  row.appendChild(check);
+  row.appendChild(txt);
+  row.appendChild(linkCtrl.btn);
+  row.appendChild(remove);
+
+  item.appendChild(row);
+  item.appendChild(linkCtrl.editor);
+  return item;
+}
+
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  const checked = item.classList.contains('checked');
+  const box = item.querySelector('.sub-check');
+  if (box) box.setAttribute('aria-checked', checked ? 'true' : 'false');
+  const card = item.closest('.step-card');
+  if (card) refreshStep(card);
+  recountAll(); scheduleSave();
+}
+
+function createStepNode(title, subs, startOpen, link, lead, backup) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'step-wrapper';
+
+  wrapper.addEventListener('dragstart', e => {
+    draggedTask = wrapper;
+    draggedTaskHome = wrapper.closest('.phase-steps');
+    wrapper.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    try { e.dataTransfer.setData('text/plain', 't'); } catch (_) {}
+  });
+  wrapper.addEventListener('dragend', () => {
+    wrapper.classList.remove('dragging');
+    wrapper.draggable = false;
+    const col = wrapper.closest('.phase-col');
+    if (col) refreshPhaseSeqs(col);
+    recountAll(); scheduleSave();
+    draggedTask = null; draggedTaskHome = null;
+  });
+
+  const dotCol = document.createElement('div');
+  dotCol.className = 'step-dot-col';
+  const dot = document.createElement('div');
+  dot.className = 'step-dot';
+  dotCol.appendChild(dot);
+  wrapper.appendChild(dotCol);
+
+  const card = document.createElement('div');
+  card.className = 'step-card';
+
+  const node = document.createElement('div');
+  node.className = 'step-node';
+  node.setAttribute('role', 'button');
+  node.setAttribute('tabindex', '0');
+  node.dataset.link = link || '';
+  node.dataset.lead = lead || '';
+  node.dataset.backup = backup || '';
+
+  const header = document.createElement('div');
+  header.className = 'step-header';
+
+  const handle = createDragHandle();
+  enableHandleDrag(wrapper, handle);
+
+  const seq = document.createElement('span');
+  seq.className = 'step-seq';
+  seq.textContent = '00';
+
+  const titleEl = document.createElement('span');
+  titleEl.className = 'step-title';
+  titleEl.setAttribute('contenteditable', 'true');
+  titleEl.setAttribute('spellcheck', 'false');
+  titleEl.textContent = title;
+  titleEl.addEventListener('click', e => e.stopPropagation());
+  titleEl.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); titleEl.blur(); } });
+  titleEl.addEventListener('blur', scheduleSave);
+
+  const linkCtrl = createLinkControl(link, url => { node.dataset.link = url; scheduleSave(); });
+
+  const removeStep = document.createElement('button');
+  removeStep.className = 'icon-btn danger';
+  removeStep.setAttribute('aria-label', 'Remove task');
+  removeStep.textContent = '\u00D7';
+  removeStep.addEventListener('click', e => {
+    e.stopPropagation();
+    const col = wrapper.closest('.phase-col');
+    wrapper.remove();
+    if (col) refreshPhaseSeqs(col);
+    recountAll(); scheduleSave();
+  });
+
+  const expand = document.createElement('span');
+  expand.className = 'icon-btn step-expand';
+  expand.textContent = '\u25BE';
+
+  header.appendChild(handle);
+  header.appendChild(seq);
+  header.appendChild(titleEl);
+  header.appendChild(linkCtrl.btn);
+  header.appendChild(removeStep);
+  header.appendChild(expand);
+
+  const progress = document.createElement('div');
+  progress.className = 'step-progress';
+  const progressFill = document.createElement('div');
+  progressFill.className = 'step-progress-fill';
+  progress.appendChild(progressFill);
+
+  const hint = document.createElement('div');
+  hint.className = 'step-sub-hint';
+  hint.textContent = '0 subtasks';
+
+  const assignees = createAssignees(lead, backup, (l, b) => {
+    node.dataset.lead = l;
+    node.dataset.backup = b;
+    scheduleSave();
+  });
+
+  node.appendChild(header);
+  node.appendChild(assignees.row);
+  node.appendChild(linkCtrl.editor);
+  node.appendChild(progress);
+  node.appendChild(hint);
+
+  const subPanel = document.createElement('div');
+  subPanel.className = 'sub-panel';
+  const subInner = document.createElement('div');
+  subInner.className = 'sub-inner';
+
+  subs.forEach(s => subInner.appendChild(createSubItem(s.text, s.checked, s.link)));
+
+  const addSub = document.createElement('button');
+  addSub.className = 'add-sub-btn';
+  addSub.innerHTML = '<span style="font-size:14px;line-height:1;">+</span> Add subtask';
+  addSub.addEventListener('click', e => {
+    e.stopPropagation();
+    const newItem = createSubItem('New subtask', false, '');
+    subInner.insertBefore(newItem, addSub);
+    subPanel.classList.add('open');
+    node.classList.add('open');
+    refreshStep(card);
+    recountAll(); scheduleSave();
+    const t = newItem.querySelector('.sub-text');
+    t.focus(); selectAll(t);
+  });
+  subInner.appendChild(addSub);
+  subPanel.appendChild(subInner);
+
+  subInner.addEventListener('dragover', e => {
+    if (!draggedSub || draggedSubHome !== subInner) return;
+    e.preventDefault();
+    const after = getDragAfter(subInner, '.sub-item', e.clientY, draggedSub);
+    const addSubBtn = subInner.querySelector('.add-sub-btn');
+    if (after == null) subInner.insertBefore(draggedSub, addSubBtn);
+    else subInner.insertBefore(draggedSub, after);
+  });
+
+  node.addEventListener('click', () => {
+    const open = subPanel.classList.toggle('open');
+    node.classList.toggle('open', open);
+  });
+  node.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === node) { e.preventDefault(); node.click(); }
+  });
+
+  card.appendChild(node);
+  card.appendChild(subPanel);
+  wrapper.appendChild(card);
+
+  if (startOpen) { subPanel.classList.add('open'); node.classList.add('open'); }
+  return wrapper;
+}
+
+/* ---------- refresh / counters ---------- */
+function refreshStep(card) {
+  // sequence number — only if attached to a phase-steps container
+  const stepsContainer = card.closest('.phase-steps');
+  const wrapper = card.closest('.step-wrapper');
+  if (stepsContainer && wrapper) {
+    const wrappers = Array.from(stepsContainer.querySelectorAll('.step-wrapper'));
+    const idx = wrappers.indexOf(wrapper);
+    const seq = card.querySelector('.step-seq');
+    if (seq) seq.textContent = String(idx + 1).padStart(2, '0');
+  }
+  // subtask count + progress (works whether attached or not)
+  const items = card.querySelectorAll('.sub-item');
+  const done = card.querySelectorAll('.sub-item.checked');
+  const total = items.length;
+  const hint = card.querySelector('.step-sub-hint');
+  if (hint) hint.textContent = total + (total === 1 ? ' subtask' : ' subtasks');
+  const pct = total > 0 ? Math.round((done.length / total) * 100) : 0;
+  const fill = card.querySelector('.step-progress-fill');
+  if (fill) fill.style.width = pct + '%';
+}
+
+function refreshPhaseSeqs(col) {
+  col.querySelectorAll('.step-card').forEach(refreshStep);
+  const count = col.querySelectorAll('.step-wrapper').length;
+  const badge = col.querySelector('.phase-count-badge');
+  if (badge) badge.textContent = count + ' steps';
+}
+
+function recountAll() {
+  const allItems = document.querySelectorAll('.sub-item');
+  const checked = document.querySelectorAll('.sub-item.checked');
+  const total = allItems.length;
+  const pct = total > 0 ? Math.round((checked.length / total) * 100) : 0;
+  document.getElementById('overall-fill').style.width = pct + '%';
+  document.getElementById('overall-pct').textContent = pct + '%';
+  document.getElementById('stat-tasks').textContent = checked.length;
+  document.getElementById('stat-steps').textContent = document.querySelectorAll('.step-node').length;
+}
+
+function selectAll(el) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+/* ---------- shells + data application ---------- */
+function buildShells() {
+  const container = document.getElementById('phases-container');
+  container.innerHTML = '';
+  PHASE_META.forEach(phase => {
+    const col = document.createElement('div');
+    col.className = `phase-col ${phase.cls}`;
+    col.id = `phase-col-${phase.id}`;
+
+    const hdr = document.createElement('div');
+    hdr.className = 'phase-header-bar';
+    hdr.setAttribute('role', 'button');
+    hdr.setAttribute('tabindex', '0');
+    hdr.innerHTML = `
+      <div class="phase-header-left">
+        <div class="phase-num">${phase.num}</div>
+        <div>
+          <div class="phase-eyebrow">${phase.eyebrow}</div>
+          <div class="phase-name">${phase.name}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="phase-count-badge">0 steps</div>
+        <div class="phase-chevron">\u25BE</div>
+      </div>`;
+    hdr.addEventListener('click', () => col.classList.toggle('collapsed'));
+    hdr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); col.classList.toggle('collapsed'); } });
+    col.appendChild(hdr);
+
+    const stepsDiv = document.createElement('div');
+    stepsDiv.className = 'phase-steps';
+
+    stepsDiv.addEventListener('dragover', e => {
+      if (!draggedTask || draggedTaskHome !== stepsDiv) return;
+      e.preventDefault();
+      const after = getDragAfter(stepsDiv, '.step-wrapper', e.clientY, draggedTask);
+      const addRowEl = stepsDiv.querySelector('.add-step-row');
+      if (after == null) stepsDiv.insertBefore(draggedTask, addRowEl);
+      else stepsDiv.insertBefore(draggedTask, after);
+    });
+
+    const addRow = document.createElement('div');
+    addRow.className = 'add-step-row';
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-step-btn';
+    addBtn.innerHTML = '<span style="font-size:16px;line-height:1;">+</span> Add Task';
+    addBtn.addEventListener('click', () => {
+      const newStep = createStepNode('New Task', [{ text: 'New subtask', checked: false, link: '' }], true, '', '', '');
+      stepsDiv.insertBefore(newStep, addRow);
+      refreshPhaseSeqs(col);
+      recountAll(); scheduleSave();
+      const titleEl = newStep.querySelector('.step-title');
+      titleEl.focus(); selectAll(titleEl);
+      newStep.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    addRow.appendChild(addBtn);
+    stepsDiv.appendChild(addRow);
+
+    col.appendChild(stepsDiv);
+    container.appendChild(col);
+  });
+}
+
+function applyData(data) {
+  PHASE_META.forEach(phase => {
+    const col = document.getElementById('phase-col-' + phase.id);
+    const stepsDiv = col.querySelector('.phase-steps');
+    const addRow = col.querySelector('.add-step-row');
+    col.querySelectorAll('.step-wrapper').forEach(w => w.remove());
+    const steps = (data.phases && data.phases[phase.id]) ? data.phases[phase.id] : [];
+    steps.forEach(s => {
+      const subs = (s.subs || []).map(x => typeof x === 'string'
+        ? { text: x, checked: false, link: '' }
+        : { text: x.text || '', checked: !!x.checked, link: x.link || '' });
+      stepsDiv.insertBefore(createStepNode(s.title || 'Untitled Task', subs, false, s.link || '', s.lead || '', s.backup || ''), addRow);
+    });
+    refreshPhaseSeqs(col);
+  });
+  recountAll();
+}
+
+function defaultData() {
+  return JSON.parse(JSON.stringify(SEED));
+}
+
+/* ---------- serialization + persistence ---------- */
+function serialize() {
+  const data = { version: 1, savedAt: new Date().toISOString(), phases: {} };
+  PHASE_META.forEach(phase => {
+    const col = document.getElementById('phase-col-' + phase.id);
+    const steps = [];
+    col.querySelectorAll('.step-wrapper').forEach(w => {
+      const titleEl = w.querySelector('.step-title');
+      const node = w.querySelector('.step-node');
+      const subs = [];
+      w.querySelectorAll('.sub-item').forEach(it => {
+        subs.push({
+          text: it.querySelector('.sub-text').textContent.trim(),
+          checked: it.classList.contains('checked'),
+          link: it.dataset.link || ''
+        });
+      });
+      steps.push({
+        title: titleEl ? titleEl.textContent.trim() : '',
+        link: (node && node.dataset.link) || '',
+        lead: (node && node.dataset.lead) || '',
+        backup: (node && node.dataset.backup) || '',
+        subs
+      });
+    });
+    data.phases[phase.id] = steps;
+  });
+  return data;
+}
+
+let saveTimer = null;
+let autosaveOK = true;
+function scheduleSave() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveLocal, 400);
+}
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(serialize()));
+    setStatus('Saved locally \u00B7 ' + nowStr(), false);
+  } catch (e) {
+    autosaveOK = false;
+    setStatus('Autosave blocked here \u2014 use Download Backup to keep changes', true);
+  }
+}
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) { return null; }
+}
+
+function setStatus(text, warn) {
+  document.getElementById('save-status-text').textContent = text;
+  document.getElementById('save-status').classList.toggle('warn', !!warn);
+}
+function nowStr() {
+  const d = new Date();
+  return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function stamp() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes());
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------- backup download / load ---------- */
+function downloadBackup() {
+  const data = serialize();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'PAR_West_Process_Flow_' + stamp() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Backup downloaded');
+}
+
+function loadBackupFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!data || !data.phases) throw new Error('Invalid file');
+      applyData(data);
+      saveLocal();
+      toast('Backup loaded successfully');
+    } catch (err) {
+      toast('Could not read that file');
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- wiring ---------- */
+function scrollToPhase(id) {
+  const el = document.getElementById('phase-col-' + id);
+  if (el) { el.classList.remove('collapsed'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+
+function init() {
+  buildShells();
+
+  const saved = loadLocal();
+  if (saved && saved.phases) {
+    applyData(saved);
+    setStatus('Restored from local save \u00B7 ' + (saved.savedAt ? new Date(saved.savedAt).toLocaleDateString() : ''), false);
+  } else {
+    applyData(defaultData());
+    setStatus('Default checklist loaded', false);
+  }
+
+  document.getElementById('btn-download').addEventListener('click', downloadBackup);
+  document.getElementById('btn-load').addEventListener('click', () => document.getElementById('file-input').click());
+  document.getElementById('file-input').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) loadBackupFile(e.target.files[0]);
+    e.target.value = '';
+  });
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    if (confirm('Reset everything back to the default checklist? This clears all your edits and checkmarks. (Download a backup first if you want to keep them.)')) {
+      applyData(defaultData());
+      saveLocal();
+      toast('Reset to default');
+    }
+  });
+}
+
+init();
+</script>
+</body>
+</html>
